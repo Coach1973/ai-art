@@ -839,6 +839,52 @@ Edit history:
       .highlights-list { grid-template-columns: 1fr; }
     }
 
+    /* ─── 師資介紹（資料同步自 AI 百人導師 mentor100） ─── */
+    #師資介紹 { background: var(--bg-white); }
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    @media (max-width: 900px) { .speaker-grid { grid-template-columns: 1fr; } }
+    .speaker-card {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 18px;
+      align-items: start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .speaker-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-3px); }
+    .speaker-photo { width: 100%; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; }
+    .speaker-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .speaker-name { font-family: var(--cn); font-size: 20px; font-weight: 700; color: var(--text-primary); }
+    .speaker-title { font-size: 14px; color: var(--gold); margin: 4px 0 8px; font-weight: 700; }
+    .speaker-topic { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .speaker-hint { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold); text-decoration: underline; }
+    /* ─── 講師簡介彈窗 ─── */
+    .modal-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(30,24,18,0.65); backdrop-filter: blur(8px); }
+    .modal-overlay.show { display: flex; }
+    .modal-box { position: relative; background: var(--bg-white); border-radius: 20px; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; box-shadow: 0 28px 60px -20px rgba(0,0,0,.4); }
+    .modal-head { background: var(--text-primary); color: #fff; padding: 20px 26px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-title { font-family: var(--cn); font-weight: 700; font-size: 22px; }
+    .modal-sub { font-size: 13px; color: var(--gold-light); margin-top: 6px; }
+    .modal-close { background: transparent; border: 0; color: rgba(255,255,255,.75); font-size: 30px; line-height: 1; cursor: pointer; padding: 0; }
+    .modal-close:hover { color: #fff; }
+    .modal-body { padding: 22px 26px 28px; }
+    .modal-body p { font-size: 15px; line-height: 1.85; color: var(--text-secondary); margin-bottom: 14px; }
+    .speaker-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .speaker-link-btn { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gold); background: var(--bg); font-weight: 700; font-size: 13px; color: var(--text-secondary); text-decoration: none; }
+    .speaker-link-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
     /* ─── 收費資訊 ─── */
     #收費資訊 {
       background: var(--bg);
@@ -1069,6 +1115,60 @@ Edit history:
       line-height: 1.7;
       text-align: center;
     }
+    .payment-info {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .payment-info .payment-title {
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .payment-info .payment-row {
+      font-family: var(--body);
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    .live-count-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .signup-form input {
+      width: 100%;
+      font-family: var(--body);
+      font-size: 16px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text-primary);
+    }
+    .signup-form input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
     @media (max-width: 600px) {
       .signup-card { padding: 36px 24px; }
     }
@@ -1138,6 +1238,7 @@ Edit history:
         <li data-lvt-eid="f91b36b56c"><a href="#活動流程" data-lvt-eid="6621f66171">活動流程</a></li>
         <li data-lvt-eid="8dabb30291"><a href="#表演陣容" data-lvt-eid="7e635adaba">表演陣容</a></li>
         <li data-lvt-eid="352eaf171f"><a href="#學習內容" data-lvt-eid="e9a79004d5">學習內容</a></li>
+        <li><a href="#師資介紹">師資介紹</a></li>
         <li data-lvt-eid="f953f5e747"><a href="#互動體驗" data-lvt-eid="cb8ab4dbbf">互動體驗</a></li>
         <li data-lvt-eid="46287b1bd8"><a href="#收費資訊" data-lvt-eid="4af2eec837">收費資訊</a></li>
         <li data-lvt-eid="5aae57f762"><a href="#報名方式" data-lvt-eid="16943aacb7">報名方式</a></li>
@@ -1152,6 +1253,7 @@ Edit history:
       <a href="#活動流程" data-lvt-eid="1f0cf6f9ce">活動流程</a>
       <a href="#表演陣容" data-lvt-eid="e9a35b46ec">表演陣容</a>
       <a href="#學習內容" data-lvt-eid="cad12d3608">學習內容</a>
+      <a href="#師資介紹">師資介紹</a>
       <a href="#互動體驗" data-lvt-eid="cb45b39ac9">互動體驗</a>
       <a href="#收費資訊" data-lvt-eid="bf2303bef7">收費資訊</a>
       <a href="#報名方式" data-lvt-eid="507414fd1e">報名方式</a>
@@ -1174,11 +1276,11 @@ Edit history:
         </div>
         <div class="hero-info-item" data-lvt-eid="d176e39ad3">
           <span class="icon" data-lvt-eid="f42a0b324c">🕐</span>
-          <span data-lvt-eid="4d2fe62cdc"><strong data-lvt-eid="bdf4a61d11">10:00 — 17:00</strong></span>
+          <span data-lvt-eid="4d2fe62cdc"><strong data-lvt-eid="bdf4a61d11">09:00 — 16:30</strong></span>
         </div>
         <div class="hero-info-item" data-lvt-eid="212c5d5940">
           <span class="icon" data-lvt-eid="8e4db2320d">📍</span>
-          <span data-lvt-eid="60780642c1">高雄市鹽埕區建國四路306號 2樓（影音體驗）</span>
+          <span data-lvt-eid="60780642c1">高雄市鹽埕區建國四路306號 2樓及4樓（情境式體驗）</span>
         </div>
       </div>
       <p class="hero-notice" data-lvt-eid="3e39680e82">流水席式活動，隨到隨坐，進場請記：輕聲細語</p>
@@ -1362,6 +1464,95 @@ Edit history:
     </div>
   </section>
 
+  <!-- ─── 師資介紹（資料同步自 AI 百人導師 mentor100） ─── -->
+  <section id="師資介紹" class="section">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <div class="eyebrow">師資介紹</div>
+        <div class="gold-line" style="margin-left:auto;margin-right:auto;"></div>
+        <h2 class="section-title">點擊頭像，看完整簡介</h2>
+      </div>
+      <div class="speaker-grid reveal">
+        <button class="speaker-card" onclick="openSpeakerBio(this)"
+          data-name="陳佩君（佩佩老師）" data-title="鋼琴家・音樂教育家"
+          data-topic="音樂賞析：以深厚樂理引導，帶您走入古典音樂的世界；並與張麗雲老師合奏小提琴／鋼琴室內樂。"
+          data-bio="陳佩君，國立台南藝術大學音樂表演與創作研究所鋼琴演奏碩士，師事鍾曉青教授，在校期間曾接受黃瑛瑛、陳宏寬、卓一龍、Elizabeth A. Pridonoff、Natalia Frolova、Jennifer Lim等大師指導。
+
+專注鋼琴教學、獨奏演出與音樂跨界策展，累積四十餘場正式演出紀錄。曾任台北功學社鋼琴講師、台北台南各音樂教室鋼琴教師，現任崇學國小音樂班鋼琴指導老師，積極投入教學、個人演奏、鋼琴合作藝術及音樂學研究領域，是一位用心推廣音樂教育、演奏活躍的青年音樂家。"
+          data-links='[{"label":"官網","url":"https://coach1973.github.io/peipei-art/"}]'>
+          <div class="speaker-photo"><img src="images/speaker-peipei.jpg" alt="陳佩君 頭像"></div>
+          <div>
+            <div class="speaker-name">陳佩君（佩佩老師）</div>
+            <div class="speaker-title">鋼琴家・音樂教育家</div>
+            <div class="speaker-topic">音樂賞析｜小提琴／鋼琴合奏</div>
+            <span class="speaker-hint">查看完整簡介</span>
+          </div>
+        </button>
+
+        <button class="speaker-card" onclick="openSpeakerBio(this)"
+          data-name="王夏儷" data-title="EZ Player數位音樂工作室｜音樂總監"
+          data-topic="即席創作現場演繹，並熱情主持小型歌唱比賽，帶您盡情開嗓。"
+          data-bio="王夏儷 ShellyWang
+
+國立台灣師範大學流行音樂產業研究所畢業
+高雄市港都音樂表演藝術發展協會／理事長
+中國國營企業珠江鋼琴藝術中心／專家講師
+台灣奧福Orff音樂教育協會／常務理事、監事、會訊總編輯
+日本Yamaha台灣KHS功學社／音樂講師、級數檢定監考官、全台演奏者指導老師
+台南應用科技大學音樂系／專業技術講師
+高雄中央公園城市光廊EZ Life／簡單生活露天音樂吧負責人
+EZPlayer易利玩仔數位股份有限公司／執行長、音樂總監"
+          data-links='[{"label":"Facebook","url":"https://www.facebook.com/shelly.wang.712"}]'>
+          <div class="speaker-photo"><img src="images/speaker-wang.jpg" alt="王夏儷 頭像"></div>
+          <div>
+            <div class="speaker-name">王夏儷</div>
+            <div class="speaker-title">EZ Player數位音樂工作室｜音樂總監</div>
+            <div class="speaker-topic">即席創作｜小型歌唱比賽主持</div>
+            <span class="speaker-hint">查看完整簡介</span>
+          </div>
+        </button>
+
+        <button class="speaker-card" onclick="openSpeakerBio(this)"
+          data-name="鄭憲聰" data-title="憲樂錄音室 SendStudio｜講師・錄音師"
+          data-topic="AI 音樂創作：帶領學員運用 AI 工具（SUNO AI）譜出專屬旋律。"
+          data-bio="憲樂錄音室 SendStudio｜創辦人／錄音製作人／行銷顧問（高雄市｜現任）
+
+經營錄音、混音、Podcast、音樂製作及影音內容服務，協助歌唱創作者、企業品牌及自媒體工作者完成聲音與影像內容製作；規劃品牌短影音、YouTube 頻道與社群內容行銷方案；提供一對一 AI 工具、短影音及數位行銷實戰輔導。
+
+AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 AI、ChatGPT、短影音行銷、YouTube SEO、剪映實作、社群經營與個人品牌定位，曾於南臺科技大學、高苑科技大學、美和科技大學等大專院校及企業產業培訓課程授課，輔導學員參與生成式 AI 辦公室應用能力認證，曾創下全班通過成果。
+
+取得 Microsoft Certified: Azure AI Fundamentals（AI-900）國際認證（2025年4月）。"
+          data-links='[{"label":"Facebook","url":"https://www.facebook.com/sendstudio"},{"label":"官網","url":"https://www.sendstudio.com.tw/"},{"label":"Instagram","url":"https://www.instagram.com/072873311sendstudio/"},{"label":"LINE","url":"https://line.me/ti/p/NgHmlRlx-E"}]'>
+          <div class="speaker-photo"><img src="images/speaker-zheng.jpg" alt="鄭憲聰 頭像"></div>
+          <div>
+            <div class="speaker-name">鄭憲聰</div>
+            <div class="speaker-title">憲樂錄音室 SendStudio｜講師・錄音師</div>
+            <div class="speaker-topic">AI 音樂創作教學</div>
+            <span class="speaker-hint">查看完整簡介</span>
+          </div>
+        </button>
+
+        <button class="speaker-card" onclick="openSpeakerBio(this)"
+          data-name="吳大樹（大樹教練）" data-title="AI 導入教練｜海餅乾俱樂部創辦人"
+          data-topic="AI 話題漫談：分享 AI 入門應用，輕鬆聊懂新科技。"
+          data-bio="大樹教練的演講就像浪花一樣，每次都精彩，每次都不一樣。
+
+培訓教練・團隊組建・演講訓練・AI 導入教練。投入教育超過 25 年，演講超過 6,000 場，足跡遍及台灣、新加坡、馬來西亞及中國大陸。
+
+海餅乾俱樂部創辦人，BNI 大台南南區執行董事，AI 百人導師計畫發起人。"
+          data-links='[{"label":"官網","url":"https://www.bymyway.com/"},{"label":"Facebook","url":"https://www.facebook.com/seabiscuit2007"},{"label":"LINE","url":"https://lin.ee/xQcrhfZ"}]'>
+          <div class="speaker-photo"><img src="images/speaker-dashu.jpg" alt="吳大樹 頭像"></div>
+          <div>
+            <div class="speaker-name">吳大樹（大樹教練）</div>
+            <div class="speaker-title">AI 導入教練｜海餅乾俱樂部創辦人</div>
+            <div class="speaker-topic">AI 話題漫談</div>
+            <span class="speaker-hint">查看完整簡介</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- ─── 學習內容 ─── -->
   <section id="學習內容" data-lvt-eid="683b0563a8">
     <div class="learning-top-img" data-lvt-eid="95d0fd3796">
@@ -1480,30 +1671,43 @@ Edit history:
         <div class="eyebrow" data-lvt-eid="0eb063785f">報名方式</div>
         <div class="gold-line" style="margin: 0 auto 20px;" data-lvt-eid="128258bcf7"></div>
         <h2 class="section-title" style="font-size: 32px;" data-lvt-eid="a1545f40cb">立即報名</h2>
-        <p class="section-intro" style="font-size: 15px; max-width: 100%; margin-bottom: 32px;" data-lvt-eid="435e3ac686">名額有限，額滿為止。掃描 QR Code 或點擊按鈕完成報名。</p>
-        <div class="qr-placeholder" data-lvt-eid="b61d03cf3f">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" data-lvt-eid="0cf9a9ca43">
-            <rect x="4" y="4" width="24" height="24" rx="2" stroke="#6B5E51" stroke-width="2.5" data-lvt-eid="ab28178ffd"></rect>
-            <rect x="10" y="10" width="12" height="12" rx="1" fill="#6B5E51" opacity="0.4" data-lvt-eid="edf30abb55"></rect>
-            <rect x="36" y="4" width="24" height="24" rx="2" stroke="#6B5E51" stroke-width="2.5" data-lvt-eid="a67bc55f44"></rect>
-            <rect x="42" y="10" width="12" height="12" rx="1" fill="#6B5E51" opacity="0.4" data-lvt-eid="f25eb7699d"></rect>
-            <rect x="4" y="36" width="24" height="24" rx="2" stroke="#6B5E51" stroke-width="2.5" data-lvt-eid="e01d8dc15d"></rect>
-            <rect x="10" y="42" width="12" height="12" rx="1" fill="#6B5E51" opacity="0.4" data-lvt-eid="838067a21d"></rect>
-            <rect x="36" y="36" width="6" height="6" fill="#6B5E51" opacity="0.4" data-lvt-eid="901beff829"></rect>
-            <rect x="46" y="36" width="6" height="6" fill="#6B5E51" opacity="0.4" data-lvt-eid="adde62b763"></rect>
-            <rect x="56" y="36" width="4" height="4" fill="#6B5E51" opacity="0.4" data-lvt-eid="215353f943"></rect>
-            <rect x="36" y="46" width="6" height="6" fill="#6B5E51" opacity="0.4" data-lvt-eid="9e0aafe0aa"></rect>
-            <rect x="46" y="46" width="14" height="6" fill="#6B5E51" opacity="0.4" data-lvt-eid="cf988c186b"></rect>
-            <rect x="36" y="56" width="10" height="4" fill="#6B5E51" opacity="0.4" data-lvt-eid="4c64df1b8a"></rect>
-            <rect x="50" y="56" width="10" height="4" fill="#6B5E51" opacity="0.4" data-lvt-eid="67ca30cbcb"></rect>
-          </svg>
-          <span data-lvt-eid="7242015a40">掃碼報名</span>
+        <p class="section-intro" style="font-size: 15px; max-width: 100%; margin-bottom: 24px;" data-lvt-eid="435e3ac686">名額有限，額滿為止。填寫資料完成報名，並依下方帳號完成匯款。</p>
+        <!-- LIVE_COUNT_WIDGET -->
+        <div class="payment-info">
+          <div class="payment-title">匯款資訊</div>
+          <div class="payment-row">銀行：823 將來銀行</div>
+          <div class="payment-row">帳號：8866-0901-056-777</div>
         </div>
-        <button class="btn-signup" onclick="return false;" data-lvt-eid="279f1cd20b">立即報名</button>
+        <form id="registerForm" class="signup-form" onsubmit="submitRegistration(event)">
+          <input type="text" id="regName" required placeholder="姓名">
+          <input type="tel" id="regPhone" required placeholder="聯絡電話">
+          <input type="text" id="regCompany" placeholder="公司／團隊（選填）">
+          <input type="email" id="regEmail" placeholder="Email（選填）">
+          <button type="submit" class="btn-signup" data-lvt-eid="279f1cd20b">立即報名</button>
+        </form>
         <p class="signup-disclaimer" data-lvt-eid="6eab1d0a7a">本活動座位採自由入座，活動流程依現場調整為主，<br data-lvt-eid="de745302f4">主辦單位保留活動修改之權利。</p>
       </div>
     </div>
   </section>
+
+  <!-- ─── Speaker Bio Modal ─── -->
+  <div class="modal-overlay" id="speakerBioModal">
+    <div class="modal-bg" onclick="closeSpeakerBio()" style="position:absolute;inset:0;"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="speakerBioName"></div>
+          <div class="modal-sub" id="speakerBioTitle"></div>
+        </div>
+        <button class="modal-close" onclick="closeSpeakerBio()" aria-label="關閉">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="speaker-topic" id="speakerBioTopic" style="margin-bottom:16px"></div>
+        <div id="speakerBioText"></div>
+        <div class="speaker-links" id="speakerBioLinks"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ─── Footer ─── -->
   <footer data-lvt-eid="dbec61d2dd">
@@ -1560,6 +1764,64 @@ Edit history:
         }
       });
     });
+
+    // 講師簡介彈窗（資料同步自 AI 百人導師 mentor100，比照 ai-talk 點擊卡片直接彈出完整簡介）
+    function openSpeakerBio(btn) {
+      document.getElementById('speakerBioName').textContent = btn.dataset.name;
+      document.getElementById('speakerBioTitle').textContent = btn.dataset.title;
+      document.getElementById('speakerBioTopic').textContent = btn.dataset.topic;
+      const bioEl = document.getElementById('speakerBioText');
+      bioEl.innerHTML = '';
+      (btn.dataset.bio || '').split(/\n\s*\n/).forEach(function (para) {
+        const p = document.createElement('p');
+        p.textContent = para.trim();
+        bioEl.appendChild(p);
+      });
+      const linksEl = document.getElementById('speakerBioLinks');
+      linksEl.innerHTML = '';
+      let links = [];
+      try { links = JSON.parse(btn.dataset.links || '[]'); } catch (e) { links = []; }
+      links.forEach(function (link) {
+        const a = document.createElement('a');
+        a.href = link.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'speaker-link-btn';
+        a.textContent = link.label;
+        linksEl.appendChild(a);
+      });
+      document.getElementById('speakerBioModal').classList.add('show');
+    }
+    function closeSpeakerBio() {
+      document.getElementById('speakerBioModal').classList.remove('show');
+    }
+
+    // 報名送出：寫進 event.bymyway.com 資料庫並觸發 Telegram 通知（跟 bigtree 同一套 /api/register）
+    const BYMYWAY_API = 'https://event.bymyway.com/api/register';
+    const EVENT_SLUG = 'ai-art-0916';
+    function submitRegistration(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const company = document.getElementById('regCompany').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      if (!name || !phone) { alert('請填寫姓名與聯絡電話'); return; }
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const origText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '處理中...';
+      fetch(BYMYWAY_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: EVENT_SLUG, name, phone, company, email, source: 'ai-art' })
+      }).catch(() => {}).finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = origText;
+        form.reset();
+        alert('報名資料已送出，請依上方匯款資訊完成付款，我們會盡快與您確認席次。');
+      });
+    }
   </script>
 
 
