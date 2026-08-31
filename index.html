@@ -1155,7 +1155,8 @@ Edit history:
       margin-bottom: 20px;
       text-align: left;
     }
-    .signup-form input {
+    .signup-form input,
+    .signup-form select {
       width: 100%;
       font-family: var(--body);
       font-size: 16px;
@@ -1165,9 +1166,60 @@ Edit history:
       background: #fff;
       color: var(--text-primary);
     }
-    .signup-form input:focus {
+    .signup-form input:focus,
+    .signup-form select:focus {
       outline: none;
       border-color: var(--gold);
+    }
+    .line-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .line-step-title {
+      font-family: var(--cn);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .line-step-desc {
+      font-family: var(--body);
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .btn-line {
+      display: block;
+      width: 100%;
+      background: #06c755;
+      color: #fff;
+      font-family: var(--body);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 32px;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background .2s;
+    }
+    .btn-line:hover { background: #049e46; }
+    .btn-line-secondary {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--body);
+      font-size: 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      cursor: pointer;
     }
     @media (max-width: 600px) {
       .signup-card { padding: 36px 24px; }
@@ -1671,7 +1723,7 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
         <div class="eyebrow" data-lvt-eid="0eb063785f">報名方式</div>
         <div class="gold-line" style="margin: 0 auto 20px;" data-lvt-eid="128258bcf7"></div>
         <h2 class="section-title" style="font-size: 32px;" data-lvt-eid="a1545f40cb">立即報名</h2>
-        <p class="section-intro" style="font-size: 15px; max-width: 100%; margin-bottom: 24px;" data-lvt-eid="435e3ac686">名額有限，額滿為止。填寫資料完成報名，並依下方帳號完成匯款。</p>
+        <p class="section-intro" style="font-size: 15px; max-width: 100%; margin-bottom: 24px;" data-lvt-eid="435e3ac686">名額有限，額滿為止。填寫資料並選擇票種送出，最後加入大樹教育官方 LINE 完成付款與席次確認。</p>
         <!-- LIVE_COUNT_WIDGET -->
         <div class="payment-info">
           <div class="payment-title">匯款資訊</div>
@@ -1681,10 +1733,25 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
         <form id="registerForm" class="signup-form" onsubmit="submitRegistration(event)">
           <input type="text" id="regName" required placeholder="姓名">
           <input type="tel" id="regPhone" required placeholder="聯絡電話">
+          <select id="regTicket" required>
+            <option value="" disabled selected>請選擇票種</option>
+            <option value="單場票・上午場（300元）">單場票・上午場（300元）</option>
+            <option value="單場票・下午場（300元）">單場票・下午場（300元）</option>
+            <option value="一日套票・不含餐（500元）">一日套票・不含餐（500元）</option>
+            <option value="一日套票・含餐（600元）">一日套票・含餐（600元）</option>
+            <option value="三人同行・每人（500元，含午餐）">三人同行・每人（500元，含午餐）</option>
+            <option value="裂變行銷・邀請3位新朋友本人免費（0元）">裂變行銷・邀請3位新朋友本人免費（0元）</option>
+          </select>
           <input type="text" id="regCompany" placeholder="公司／團隊（選填）">
           <input type="email" id="regEmail" placeholder="Email（選填）">
-          <button type="submit" class="btn-signup" data-lvt-eid="279f1cd20b">立即報名</button>
+          <button type="submit" class="btn-signup" data-lvt-eid="279f1cd20b">送出報名資料</button>
         </form>
+        <div id="lineStep" class="line-step" style="display:none;">
+          <div class="line-step-title">最後一步：加入大樹教育官方 LINE</div>
+          <p class="line-step-desc">報名資料已送出，請加入 LINE 並傳送報名摘要，教練團隊會協助您確認票種與付款，完成後才算報名成功。</p>
+          <button class="btn-line" onclick="sendToLine()">加入 LINE 並傳送報名資料</button>
+          <button class="btn-line-secondary" onclick="copyLineMessage()">複製報名訊息</button>
+        </div>
         <p class="signup-disclaimer" data-lvt-eid="6eab1d0a7a">本活動座位採自由入座，活動流程依現場調整為主，<br data-lvt-eid="de745302f4">主辦單位保留活動修改之權利。</p>
       </div>
     </div>
@@ -1796,16 +1863,23 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
       document.getElementById('speakerBioModal').classList.remove('show');
     }
 
-    // 報名送出：寫進 event.bymyway.com 資料庫並觸發 Telegram 通知（跟 bigtree 同一套 /api/register）
+    // 報名送出：寫進 event.bymyway.com 資料庫並觸發 Telegram 通知（跟 bigtree 同一套 /api/register），
+    // 送出後導去大樹教育官方 LINE（跟 bigtree 同一個帳號）讓對方在 LINE 裡說明票種、教練才能追蹤付款狀態
     const BYMYWAY_API = 'https://event.bymyway.com/api/register';
     const EVENT_SLUG = 'ai-art-0916';
+    const LINE_URL = 'https://lin.ee/o5pODV8';
+    let lastRegistration = null;
+
     function submitRegistration(e) {
       e.preventDefault();
       const name = document.getElementById('regName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
+      const ticket = document.getElementById('regTicket').value;
       const company = document.getElementById('regCompany').value.trim();
       const email = document.getElementById('regEmail').value.trim();
       if (!name || !phone) { alert('請填寫姓名與聯絡電話'); return; }
+      if (!ticket) { alert('請選擇票種'); return; }
+      lastRegistration = { name, phone, ticket };
       const form = e.target;
       const btn = form.querySelector('button[type="submit"]');
       const origText = btn.innerHTML;
@@ -1814,13 +1888,27 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
       fetch(BYMYWAY_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: EVENT_SLUG, name, phone, company, email, source: 'ai-art' })
+        body: JSON.stringify({ slug: EVENT_SLUG, name, phone, company, email, note: ticket, source: 'ai-art' })
       }).catch(() => {}).finally(() => {
-        btn.disabled = false;
-        btn.innerHTML = origText;
-        form.reset();
-        alert('報名資料已送出，請依上方匯款資訊完成付款，我們會盡快與您確認席次。');
+        form.style.display = 'none';
+        document.getElementById('lineStep').style.display = 'block';
       });
+    }
+
+    function generateLineMessage() {
+      if (!lastRegistration) return '您好，我想報名【當古典音樂遇到AI科技】9/16高雄場，請協助確認席次，謝謝！';
+      const r = lastRegistration;
+      return `您好，我想報名【當古典音樂遇到AI科技】9/16高雄場\n票種：${r.ticket}\n姓名：${r.name}\n電話：${r.phone}\n請協助確認席次與付款，謝謝！`;
+    }
+    function copyLineMessage() {
+      const msg = generateLineMessage();
+      navigator.clipboard.writeText(msg).then(() => {
+        alert('已複製報名訊息，請貼到 LINE 對話框送出。');
+      }).catch(() => prompt('請複製以下訊息傳送給大樹教育 LINE：', msg));
+    }
+    function sendToLine() {
+      navigator.clipboard.writeText(generateLineMessage()).catch(() => {});
+      window.open(LINE_URL, '_blank');
     }
   </script>
 
