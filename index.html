@@ -983,6 +983,24 @@ Edit history:
       line-height: 1.7;
     }
     .pricing-card.featured .pricing-desc { color: rgba(248,245,240,0.75); }
+    .deadline-countdown {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(139,30,30,0.08);
+      border: 1px solid rgba(139,30,30,0.25);
+      color: var(--crimson);
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .deadline-countdown.expired {
+      background: rgba(0,0,0,0.06);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
     .pricing-tagline {
       text-align: center;
       margin-top: 28px;
@@ -1698,7 +1716,7 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
           <div class="pricing-price">500</div>
           <div class="pricing-unit">元 / 人・免費午餐</div>
           <div class="pricing-divider"></div>
-          <div class="pricing-desc">三人一起報名全天<br>每人優惠價，三人都附餐<br><strong style="color:var(--crimson)">⏰ 優惠截止日：9/12（六）</strong></div>
+          <div class="pricing-desc">三人一起報名全天<br>每人優惠價，三人都附餐<br><strong style="color:var(--crimson)">⏰ 優惠截止日：9/12（六）</strong><br><span class="deadline-countdown" data-deadline="2026-09-12T23:59:59+08:00">倒數計算中…</span></div>
         </div>
         <div class="pricing-card pricing-card-special">
           <div class="pricing-badge pricing-badge-special">舊學員限定</div>
@@ -1706,7 +1724,7 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
           <div class="pricing-price">0</div>
           <div class="pricing-unit">元 / 邀請者本人</div>
           <div class="pricing-divider"></div>
-          <div class="pricing-desc">舊學員成功邀請 3 位新朋友<br>自己免費，擔任「小助教」<br>主辦方將會前進行教學培訓<br><strong style="color:var(--crimson)">⏰ 方案截止日：9/12（六）</strong></div>
+          <div class="pricing-desc">舊學員成功邀請 3 位新朋友<br>自己免費，擔任「小助教」<br>主辦方將會前進行教學培訓<br><strong style="color:var(--crimson)">⏰ 方案截止日：9/12（六）</strong><br><span class="deadline-countdown" data-deadline="2026-09-12T23:59:59+08:00">倒數計算中…</span></div>
         </div>
       </div>
       <p class="pricing-tagline reveal" data-lvt-eid="pricing-tagline">提早付款、提早入座，月亮不等人；提前付款避免「報了名當天缺席」的遺憾。</p>
@@ -1910,6 +1928,27 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
       navigator.clipboard.writeText(generateLineMessage()).catch(() => {});
       window.open(LINE_URL, '_blank');
     }
+
+    // 優惠/方案截止日倒數
+    function updateDeadlineCountdowns() {
+      document.querySelectorAll('.deadline-countdown').forEach(el => {
+        const target = new Date(el.dataset.deadline).getTime();
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          el.textContent = '⛔ 已截止';
+          el.classList.add('expired');
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        el.textContent = d > 0
+          ? `倒數 ${d} 天 ${h} 時`
+          : `倒數 ${h} 時 ${m} 分`;
+      });
+    }
+    updateDeadlineCountdowns();
+    setInterval(updateDeadlineCountdowns, 60000);
   </script>
 
 
