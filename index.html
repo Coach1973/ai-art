@@ -996,6 +996,11 @@ Edit history:
       font-weight: 700;
       letter-spacing: 0.02em;
     }
+    .deadline-countdown .cd-clock {
+      font-variant-numeric: tabular-nums;
+      font-family: 'SF Mono', Menlo, Consolas, monospace;
+      letter-spacing: 0.03em;
+    }
     .deadline-countdown.expired {
       background: rgba(0,0,0,0.06);
       border-color: var(--border);
@@ -1929,7 +1934,8 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
       window.open(LINE_URL, '_blank');
     }
 
-    // 優惠/方案截止日倒數
+    // 優惠/方案截止日倒數（每秒即時遞減）
+    function pad2(n) { return String(n).padStart(2, '0'); }
     function updateDeadlineCountdowns() {
       document.querySelectorAll('.deadline-countdown').forEach(el => {
         const target = new Date(el.dataset.deadline).getTime();
@@ -1942,13 +1948,15 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
         const d = Math.floor(diff / 86400000);
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
-        el.textContent = d > 0
-          ? `倒數 ${d} 天 ${h} 時`
-          : `倒數 ${h} 時 ${m} 分`;
+        const s = Math.floor((diff % 60000) / 1000);
+        const clock = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+        el.innerHTML = d > 0
+          ? `倒數 ${d} 天 <span class="cd-clock">${clock}</span>`
+          : `倒數 <span class="cd-clock">${clock}</span>`;
       });
     }
     updateDeadlineCountdowns();
-    setInterval(updateDeadlineCountdowns, 60000);
+    setInterval(updateDeadlineCountdowns, 1000);
   </script>
 
 
