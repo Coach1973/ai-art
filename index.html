@@ -1194,6 +1194,36 @@ Edit history:
       outline: none;
       border-color: var(--gold);
     }
+    .reg-perform {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+    .reg-perform legend {
+      padding: 0;
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .reg-perform__opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      margin: 0;
+      font-size: 15px;
+    }
+    .reg-perform__opt input[type="radio"] {
+      width: auto;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
     .line-step {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1721,7 +1751,7 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
           <div class="pricing-price">500</div>
           <div class="pricing-unit">元 / 人・免費午餐</div>
           <div class="pricing-divider"></div>
-          <div class="pricing-desc">三人一起報名全天<br>每人優惠價，三人都附餐<br><strong style="color:var(--crimson)">⏰ 優惠截止日：9/12（六）</strong><br><span class="deadline-countdown" data-deadline="2026-09-12T23:59:59+08:00">倒數計算中…</span></div>
+          <div class="pricing-desc">三人一起報名全天<br>每人優惠價，三人都附餐<br><strong style="color:var(--crimson)">⏰ 優惠截止日：9/14（一）</strong><br><span class="deadline-countdown" data-deadline="2026-09-14T23:59:59+08:00">倒數計算中…</span></div>
         </div>
         <div class="pricing-card pricing-card-special">
           <div class="pricing-badge pricing-badge-special">舊學員限定</div>
@@ -1729,7 +1759,7 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
           <div class="pricing-price">0</div>
           <div class="pricing-unit">元 / 邀請者本人</div>
           <div class="pricing-divider"></div>
-          <div class="pricing-desc">舊學員成功邀請 3 位新朋友<br>自己免費，擔任「小助教」<br>主辦方將會前進行教學培訓<br><strong style="color:var(--crimson)">⏰ 方案截止日：9/12（六）</strong><br><span class="deadline-countdown" data-deadline="2026-09-12T23:59:59+08:00">倒數計算中…</span></div>
+          <div class="pricing-desc">舊學員成功邀請 3 位新朋友<br>自己免費，擔任「小助教」<br>主辦方將會前進行教學培訓<br><strong style="color:var(--crimson)">⏰ 方案截止日：9/14（一）</strong><br><span class="deadline-countdown" data-deadline="2026-09-14T23:59:59+08:00">倒數計算中…</span></div>
         </div>
       </div>
       <p class="pricing-tagline reveal" data-lvt-eid="pricing-tagline">提早付款、提早入座，月亮不等人；提前付款避免「報了名當天缺席」的遺憾。</p>
@@ -1767,6 +1797,11 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
           </select>
           <input type="text" id="regCompany" placeholder="公司／團隊（選填）">
           <input type="email" id="regEmail" placeholder="Email（選填）">
+          <fieldset class="reg-perform" data-lvt-eid="perf-fieldset">
+            <legend>是否報名現場表演</legend>
+            <label class="reg-perform__opt"><input type="radio" name="regPerform" id="regPerformYes" value="是"><span>是</span></label>
+            <label class="reg-perform__opt"><input type="radio" name="regPerform" id="regPerformNo" value="否"><span>否</span></label>
+          </fieldset>
           <button type="submit" class="btn-signup" data-lvt-eid="279f1cd20b">送出報名資料</button>
         </form>
         <div id="lineStep" class="line-step" style="display:none;">
@@ -1900,9 +1935,12 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
       const ticket = document.getElementById('regTicket').value;
       const company = document.getElementById('regCompany').value.trim();
       const email = document.getElementById('regEmail').value.trim();
+      const performEl = document.querySelector('input[name="regPerform"]:checked');
+      const perform = performEl ? performEl.value : '';
       if (!name || !phone) { alert('請填寫姓名與聯絡電話'); return; }
       if (!ticket) { alert('請選擇票種'); return; }
-      lastRegistration = { name, phone, ticket };
+      if (!perform) { alert('請選擇是否報名現場表演'); return; }
+      lastRegistration = { name, phone, ticket, company, email, perform };
       const form = e.target;
       const btn = form.querySelector('button[type="submit"]');
       const origText = btn.innerHTML;
@@ -1911,7 +1949,7 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
       fetch(BYMYWAY_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: EVENT_SLUG, name, phone, company, email, note: ticket, source: 'ai-art' })
+        body: JSON.stringify({ slug: EVENT_SLUG, name, phone, company, email, perform, note: ticket, source: 'ai-art' })
       }).catch(() => {}).finally(() => {
         form.style.display = 'none';
         document.getElementById('lineStep').style.display = 'block';
@@ -1921,7 +1959,8 @@ AI 影音行銷講師／企業顧問（現任），授課主題涵蓋生成式 A
     function generateLineMessage() {
       if (!lastRegistration) return '您好，我想報名【當古典音樂遇到AI科技】9/16高雄場，請協助確認席次，謝謝！';
       const r = lastRegistration;
-      return `您好，我想報名【當古典音樂遇到AI科技】9/16高雄場\n票種：${r.ticket}\n姓名：${r.name}\n電話：${r.phone}\n請協助確認席次與付款，謝謝！`;
+      const performLine = r.perform ? `是否報名現場表演：${r.perform}\n` : '';
+      return `您好，我想報名【當古典音樂遇到AI科技】9/16高雄場\n票種：${r.ticket}\n姓名：${r.name}\n電話：${r.phone}\n${performLine}請協助確認席次與付款，謝謝！`;
     }
     function copyLineMessage() {
       const msg = generateLineMessage();
